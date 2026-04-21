@@ -39,13 +39,14 @@
     "eval:trigger": "bun run scripts/eval-runner.ts --axis trigger",
     "eval:e2e": "bun run scripts/eval-runner.ts --axis e2e",
     "test": "bun test",
-    "typecheck": "bunx --bun tsc --noEmit --allowImportingTsExtensions --target esnext --module esnext --moduleResolution bundler --strict --skipLibCheck scripts/eval-runner.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "yaml": "^2.4.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "typescript": "^6.0.3"
   }
 }
