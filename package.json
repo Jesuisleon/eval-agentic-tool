@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Calibration tool for Claude Code skills, commands and hooks through real execution. Captures tool-use trajectories and verifies final file state.",
   "license": "MIT",
-  "author": "Leon Versavel <leon.versavel@flutilliant.com>",
+  "author": "Jesuisleon (https://github.com/Jesuisleon)",
   "keywords": [
     "claude-code",
     "eval",

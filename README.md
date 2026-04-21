@@ -40,7 +40,7 @@ Aucune configuration supplementaire requise. Le runner utilise l'authentificatio
 
 ## Quickstart (30 seconds)
 
-Pour voir le runner fonctionner rapidement, utilisez un eval de type `hook` — aucun appel LLM, cout zero, execution quasi-instantanee.
+Pour voir le runner fonctionner rapidement, utilisez un eval de type `hook` — aucun appel LLM, execution quasi-instantanee.
 
 1. Creez un fichier `_evals/hooks/demo.eval.yaml` :
 
@@ -227,8 +227,6 @@ Evalue la precision du routing : est-ce que la description du skill attire les b
 | Recall | TP / (TP + FN) | % des requetes pertinentes detectees |
 | F1 | 2 * P * R / (P + R) | Equilibre precision/recall |
 
-**Cout** : ~$0.01 par query (Haiku)
-
 ### E2E Eval
 
 Evalue le comportement reel de Claude Code : est-ce qu'il utilise les bons outils et produit le bon resultat ?
@@ -282,8 +280,6 @@ forbidden_tools:
   - Write          # Si Claude Code utilise Write au lieu de Edit, le test echoue
 ```
 
-**Cout** : ~$0.05-0.10 par scenario (Haiku), ~$0.50-1.00 (Sonnet)
-
 ### Hook Eval
 
 Evalue les hooks shell par execution directe. Pas de Claude Code, pas de LLM.
@@ -292,8 +288,6 @@ Evalue les hooks shell par execution directe. Pas de Claude Code, pas de LLM.
 1. Le script hook est execute avec mock JSON en stdin
 2. Le stdout est parse comme JSON
 3. Verification de `additionalContext` (presence + contenu)
-
-**Cout** : $0
 
 ## Interpretation des resultats
 
@@ -402,7 +396,7 @@ Tout passe par `claude -p` (le CLI Claude Code en mode non-interactif). Aucune A
 | Eval timeout / scenario bloque | Depasse le `timeout_ms` de `claudeRun` | Defaut 5 minutes (300000 ms). Ajuster le `timeout_ms` dans `claude-run.ts` ou reduire la taille de la fixture |
 | Warning MCP dans le sandbox | Voir `e2e.ts:217` — le sous-processus Claude Code ne charge pas tous les MCP dans le dossier temp | Generalement sans impact sur l'eval, peut etre ignore |
 | Erreur de validation YAML (Zod) | Le fichier `.eval.yaml` ne respecte pas le schema | Consulter les sections [Schema Skill / Command](#schema-skill--command) et [Schema Hook](#schema-hook) plus haut |
-| Cout e2e plus eleve qu'attendu | Modele Opus par defaut | Passer `EVAL_MODEL=haiku` en variable d'env ou ajouter `model: haiku` dans le scenario |
+| Runs e2e plus longs qu'attendu | Modele Opus par defaut | Passer `EVAL_MODEL=haiku` en variable d'env ou ajouter `model: haiku` dans le scenario |
 
 ## Ecrire un nouvel eval
 
@@ -422,17 +416,11 @@ Tout passe par `claude -p` (le CLI Claude Code en mode non-interactif). Aucune A
 - **`forbidden_tools` pour les anti-patterns** : `Write` quand `Edit` suffit
 - **20-50 test cases par cible** (recommandation Anthropic)
 - **Equilibrer positifs et negatifs** dans les triggers
-- **Haiku pour le dev, Sonnet pour la CI** : calibrer avec Haiku (rapide/pas cher), valider avec Sonnet
+- **Haiku pour le dev, Sonnet pour la CI** : calibrer avec Haiku (rapide), valider avec Sonnet
 
-### Couts estimes
+### Note sur `cost_usd`
 
-| Axe | Par test (Haiku) | Par test (Sonnet) |
-|-----|-----------------|-------------------|
-| Trigger | ~$0.01 | ~$0.05 |
-| E2E | ~$0.05-0.10 | ~$0.50-1.00 |
-| Hook | $0 | $0 |
-
-Pour 20 triggers + 5 e2e scenarios en Haiku : ~$0.45 par run.
+Les resultats JSON contiennent un champ `cost_usd` (et `total_cost_usd` agrege). Cette valeur est calculee par Claude Code a partir des tarifs API et represente une consommation equivalente. Avec un abonnement Claude Pro ou Max, les runs sont couverts par l'abonnement — pas de facturation par eval. La valeur reste utile pour comparer l'intensite relative entre scenarios et modeles.
 
 ## License
 
