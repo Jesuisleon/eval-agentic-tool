@@ -1,0 +1,23 @@
+name: integration-testing
+type: skill
+target: ~/.claude/plugins/personal-workflow/skills/integration-testing/SKILL.md
+
+trigger:
+  positive:
+    - query: "teste le endpoint POST /api/users avec supertest"
+      note: "API handler = integration"
+    - query: "teste la page Dashboard qui assemble 5 composants et 3 appels API"
+      note: "Page assemblant plusieurs composants = integration"
+    - query: "teste que mon handler Express renvoie 201 avec body valide"
+      note: "Contract HTTP = integration"
+    - query: "teste ma RTK query getUsers avec MSW"
+      note: "Boundary query-layer avec MSW = integration"
+  negative:
+    - query: "écris un test pour ce bouton Submit dans Storybook"
+      note: "Composant isolé → component-testing"
+    - query: "teste ce bouton Input en isolation"
+      note: "Isolation pure → component-testing"
+    - query: "teste le flow complet checkout depuis la landing dans un browser"
+      note: "Full browser flow → e2e"
+    - query: "mes tests sont-ils assez robustes ?"
+      note: "Robustesse → mutation-test-analysis"

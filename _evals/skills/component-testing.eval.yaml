@@ -1,0 +1,23 @@
+name: component-testing
+type: skill
+target: ~/.claude/plugins/personal-workflow/skills/component-testing/SKILL.md
+
+trigger:
+  positive:
+    - query: "écris un test pour ce bouton Submit dans Storybook"
+      note: "Composant isolé dans Storybook"
+    - query: "teste ce bouton Input en isolation avec MSW"
+      note: "Mot isolation + MSW = component"
+    - query: "crée un composant Modal accessible et testé"
+      note: "Composant unitaire"
+    - query: "écris une play function pour ce composant Dropdown"
+      note: "Play function = Storybook interaction test"
+  negative:
+    - query: "teste la page Dashboard qui assemble 5 composants et 3 appels API"
+      note: "Plusieurs composants = integration-testing"
+    - query: "teste le endpoint POST /api/users avec supertest"
+      note: "API handler = integration-testing"
+    - query: "teste le flow de checkout dans un vrai browser"
+      note: "Flow browser = e2e"
+    - query: "mon CI prend 25 minutes, optimise"
+      note: "CI = ci-test-optimization"

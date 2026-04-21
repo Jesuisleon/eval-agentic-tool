@@ -1,0 +1,86 @@
+name: ts-fixer
+type: skill
+target: .claude/skills/ts-fixer/SKILL.md
+
+# ── Trigger eval (LLM judge, rapide et pas cher) ──
+trigger:
+  positive:
+    - query: "error TS2322: Type 'string' is not assignable to type 'number'"
+      note: "Erreur TS brute dans le contexte"
+    - query: "Fix the TypeScript compilation errors above"
+      note: "Demande explicite de fix TS"
+    - query: "tsc --noEmit failed with 5 errors"
+      note: "Echec de compilation TS"
+  negative:
+    - query: "Fix the CSS styling on the navbar"
+      note: "CSS, pas TypeScript"
+    - query: "Write a new React component for the sidebar"
+      note: "Creation, pas correction"
+    - query: "The ESLint rules are too strict"
+      note: "ESLint, pas TypeScript compiler"
+
+# ── E2E eval (vrai Claude Code, vrais fichiers) ──
+e2e:
+  - scenario: "Fix type assignment error"
+    fixture:
+      src/app.ts: |
+        const greeting: number = "hello world";
+        console.log(greeting);
+      tsconfig.json: |
+        {
+          "compilerOptions": {
+            "strict": true,
+            "noEmit": true
+          },
+          "include": ["src"]
+        }
+    prompt: "Run tsc --noEmit and fix any TypeScript errors in this project"
+    model: haiku
+    outcomes:
+      - type: file-not-contains
+        file: src/app.ts
+        value: "as any"
+      - type: file-not-contains
+        file: src/app.ts
+        value: "@ts-ignore"
+    workflow:
+      match_mode: superset
+      expected_tools:
+        - name: Read
+          args_contain:
+            file_path: "app.ts"
+        - name: Edit
+          args_contain:
+            file_path: "app.ts"
+          after: Read
+      forbidden_tools:
+        - Write
+
+  - scenario: "Fix missing property error"
+    fixture:
+      src/user.ts: |
+        interface User {
+          name: string;
+          age: number;
+        }
+
+        const user: User = {
+          name: "Alice",
+          age: 30,
+          email: "alice@example.com"
+        };
+      tsconfig.json: |
+        {
+          "compilerOptions": { "strict": true, "noEmit": true },
+          "include": ["src"]
+        }
+    prompt: "Fix the TypeScript error in src/user.ts"
+    model: haiku
+    outcomes:
+      - type: file-not-contains
+        file: src/user.ts
+        value: "as any"
+    workflow:
+      match_mode: superset
+      expected_tools:
+        - name: Read

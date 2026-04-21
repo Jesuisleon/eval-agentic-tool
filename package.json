@@ -1,0 +1,51 @@
+{
+  "name": "eval-runner",
+  "version": "1.0.0",
+  "description": "Calibration tool for Claude Code skills, commands and hooks through real execution. Captures tool-use trajectories and verifies final file state.",
+  "license": "MIT",
+  "author": "Leon Versavel <leon.versavel@flutilliant.com>",
+  "keywords": [
+    "claude-code",
+    "eval",
+    "llm",
+    "evaluation",
+    "skills",
+    "trajectory",
+    "anthropic",
+    "ai-agents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leon-versavel/eval-agentic-tool.git"
+  },
+  "homepage": "https://github.com/leon-versavel/eval-agentic-tool#readme",
+  "bugs": {
+    "url": "https://github.com/leon-versavel/eval-agentic-tool/issues"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "type": "module",
+  "files": [
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "eval-runner": "scripts/eval-runner.ts"
+  },
+  "scripts": {
+    "eval": "bun run scripts/eval-runner.ts",
+    "eval:trigger": "bun run scripts/eval-runner.ts --axis trigger",
+    "eval:e2e": "bun run scripts/eval-runner.ts --axis e2e",
+    "test": "bun test",
+    "typecheck": "bunx --bun tsc --noEmit --allowImportingTsExtensions --target esnext --module esnext --moduleResolution bundler --strict --skipLibCheck scripts/eval-runner.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.4.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

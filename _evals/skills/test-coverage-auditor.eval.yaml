@@ -1,0 +1,23 @@
+name: test-coverage-auditor
+type: skill
+target: ~/.claude/plugins/personal-workflow/skills/test-coverage-auditor/SKILL.md
+
+trigger:
+  positive:
+    - query: "quels edge cases je n'ai pas testé dans validation.ts ?"
+      note: "Edge cases manquants = coverage"
+    - query: "mes tests couvrent-ils tous les cas du parser ?"
+      note: "Couverture = coverage"
+    - query: "quels scénarios manquent dans ce fichier de test ?"
+      note: "Scénarios manquants = coverage"
+    - query: "audite ce fichier de test, qu'est-ce qui n'est pas couvert ?"
+      note: "Audit de couverture"
+  negative:
+    - query: "mes tests de service paiement sont-ils assez robustes ?"
+      note: "Robustesse → mutation-test-analysis"
+    - query: "si je change > en >= les tests passeraient encore ?"
+      note: "Mutation → mutation-test-analysis"
+    - query: "ajoute un test pour la nouvelle fonction sendEmail"
+      note: "Écriture de nouveau test → TDD ou component"
+    - query: "teste le flow de checkout de bout en bout"
+      note: "E2E flow → e2e"

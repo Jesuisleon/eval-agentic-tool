@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bunx --bun tsc --noEmit --allowImportingTsExtensions --target esnext --module esnext --moduleResolution bundler --strict --skipLibCheck scripts/eval-runner.ts
+
+      - name: Smoke test CLI
+        run: bun run scripts/eval-runner.ts --help

@@ -1,0 +1,23 @@
+name: test-driven-development
+type: skill
+target: ~/.claude/plugins/personal-workflow/skills/test-driven-development/SKILL.md
+
+trigger:
+  positive:
+    - query: "ajoute une feature de rappel par email avant échéance"
+      note: "Nouvelle feature → test-first pur"
+    - query: "implémente la validation d'email en suivant TDD"
+      note: "TDD explicite"
+    - query: "refactor cette fonction de calcul de remise en écrivant les tests avant"
+      note: "Refactor avec test-first"
+    - query: "change le comportement de sort() pour qu'il ignore les valeurs nulles"
+      note: "Change behavior = TDD trigger"
+  negative:
+    - query: "j'ai un bug sur le login, le mot de passe n'est pas accepté"
+      note: "Bug → bug-reproduction doit venir d'abord"
+    - query: "répare le bug de calcul dans discount.ts"
+      note: "Bug → bug-reproduction doit venir d'abord"
+    - query: "écris un test pour ce bouton Submit dans Storybook"
+      note: "Test de composant isolé → component-testing"
+    - query: "mon CI prend 25 minutes, optimise"
+      note: "CI performance → ci-test-optimization"

@@ -1,0 +1,23 @@
+name: bug-reproduction
+type: skill
+target: ~/.claude/plugins/personal-workflow/skills/bug-reproduction/SKILL.md
+
+trigger:
+  positive:
+    - query: "j'ai un bug sur le login, le mot de passe n'est pas accepté"
+      note: "Bug rapporté explicite"
+    - query: "répare le bug de calcul dans discount.ts, le rabais est mal appliqué sur les articles soldés"
+      note: "Bug avec détail"
+    - query: "il y a une régression sur le tri des dates, corrige"
+      note: "Mot-clé régression"
+    - query: "le checkout crash quand le panier est vide"
+      note: "Crash = bug à reproduire"
+  negative:
+    - query: "ajoute une feature de rappel par email avant échéance"
+      note: "Nouvelle feature, pas de bug"
+    - query: "implémente la validation d'email en suivant TDD"
+      note: "Nouvelle logique, pas de bug"
+    - query: "mes tests sont cassés depuis le refactor, ça plante à l'import"
+      note: "Bug dans les tests, pas dans le code prod → debugging"
+    - query: "comment optimiser les perf de cet endpoint"
+      note: "Optimisation, pas de bug"

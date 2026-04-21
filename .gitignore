@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Local run artifacts (contain user-specific paths); keep .gitkeep so dir stays in repo
+_evals/results/*
+!_evals/results/.gitkeep
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# Build output
+dist/
+build/
+
+# Internal working docs (private notes, not for public repo)
+_plans/
+_product/
+_brainstorms/
+eval-runner-plan.md

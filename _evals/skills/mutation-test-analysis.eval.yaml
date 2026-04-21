@@ -1,0 +1,23 @@
+name: mutation-test-analysis
+type: skill
+target: ~/.claude/plugins/personal-workflow/skills/mutation-test-analysis/SKILL.md
+
+trigger:
+  positive:
+    - query: "mes tests de service paiement sont-ils assez robustes ?"
+      note: "Robustesse = mutation"
+    - query: "si je change > en >= dans ce if, les tests le détecteraient ?"
+      note: "Mutation classique"
+    - query: "lance stryker sur mon module auth"
+      note: "Stryker = outil de mutation"
+    - query: "est-ce que mes tests sur le formatter survivraient à des mutations ?"
+      note: "Survivrait mutations = signature mutation-test"
+  negative:
+    - query: "quels edge cases je n'ai pas testé dans validation.ts ?"
+      note: "Edge cases manquants → coverage-auditor"
+    - query: "mes tests couvrent-ils tous les cas du parser ?"
+      note: "Couverture → coverage-auditor"
+    - query: "ajoute une feature de rappel par email"
+      note: "Nouvelle feature → TDD"
+    - query: "je vais refactor ce composant, teste-le d'abord"
+      note: "Test-first sur refactor → TDD"
