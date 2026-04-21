@@ -14,7 +14,7 @@ summary: >
 
 # Eval Runner
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Bun](https://img.shields.io/badge/bun-%3E%3D1.0-f9f1e1) ![Claude Code](https://img.shields.io/badge/claude--code-compatible-8A2BE2) ![CI](https://github.com/leon-versavel/eval-agentic-tool/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Bun](https://img.shields.io/badge/bun-%3E%3D1.0-f9f1e1) ![Claude Code](https://img.shields.io/badge/claude--code-compatible-8A2BE2) ![CI](https://github.com/Jesuisleon/eval-agentic-tool/actions/workflows/ci.yml/badge.svg)
 
 Outil de calibration des skills, commands et hooks Claude Code par **execution reelle**.
 
